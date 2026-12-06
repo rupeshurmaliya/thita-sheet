@@ -21,13 +21,24 @@ class Recursion {
         printReverse(n - 1)
     }
 
-    // Print 1..N without using N+1
+    // Print 1..N without using N+1. Print 1,2,3..N
     fun printLinearlyWithoutPlus(i: Int, n: Int) {
         if (i < 1) {
             return
         }
         printLinearlyWithoutPlus(i - 1, n)
         print(i)
+    }
+
+    // Print N..1 without using N+1. Print N...3,2,1
+    fun printNTo1ByBacktrack(n: Int) {
+        fun visit(i: Int) {
+            if (i < 1) return
+            visit(i - 1)
+            print("${n - i + 1} ")
+        }
+
+        visit(n)
     }
 }
 
@@ -37,4 +48,7 @@ fun main() {
     recursion.printLinearly(1, 4)
     recursion.printReverse(4)
     recursion.printLinearlyWithoutPlus(4, 4)
+    println()
+    print("printNTo1ByBacktrack - ")
+    recursion.printNTo1ByBacktrack(3) // 3, 2, 1
 }
