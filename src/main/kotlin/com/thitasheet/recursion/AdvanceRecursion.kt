@@ -70,9 +70,13 @@ class AdvanceRecursion {
 
     fun isPalindrome(start: Int, end: Int, str: String): Boolean {
 
+        // Check if start index has already reached to mid then string is palindrome
         if (start >= str.length / 2) return true
+
+        // Check if start index is not equal to end index of string then it is not palindrome
         if (str[start] != str[end]) return false
 
+        // Move the pointers
         return isPalindrome(start + 1, end - 1, str)
 
     }
