@@ -54,6 +54,29 @@ class AdvanceRecursion {
         return reverseArrayOnePointer(start + 1, arr)
     }
 
+    fun isPalindrome(str: String): Boolean {
+        var start = 0
+        var end = str.length - 1
+
+        while (start < end) {
+            if (str[start] != str[end]) {
+                return false
+            }
+            start++
+            end--
+        }
+        return true
+    }
+
+    fun isPalindrome(start: Int, end: Int, str: String): Boolean {
+
+        if (start >= str.length / 2) return true
+        if (str[start] != str[end]) return false
+
+        return isPalindrome(start + 1, end - 1, str)
+
+    }
+
 }
 
 
@@ -71,4 +94,7 @@ fun main() {
 
     val resultOnePointer = advanceRecursion.reverseArrayOnePointer(0, arr)
     println("Reverse of the reversed array: ${resultOnePointer.contentToString()}")
+
+    println("Iterative: ${advanceRecursion.isPalindrome("madam")}")
+    println("Recursive: ${advanceRecursion.isPalindrome(0, "madam".lastIndex, "madam")}")
 }
