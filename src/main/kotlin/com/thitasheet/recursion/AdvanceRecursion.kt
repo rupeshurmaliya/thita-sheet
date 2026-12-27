@@ -43,6 +43,17 @@ class AdvanceRecursion {
         return reverseArray(start + 1, end - 1, arr)
     }
 
+    fun reverseArrayOnePointer(start: Int, arr: IntArray): IntArray {
+        if (start >= arr.lastIndex - start) return arr
+        else {
+            val end = arr.lastIndex - start
+            val temp = arr[start]
+            arr[start] = arr[end]
+            arr[end] = temp
+        }
+        return reverseArrayOnePointer(start + 1, arr)
+    }
+
 }
 
 
@@ -52,8 +63,12 @@ fun main() {
     println("Sum of the first n numbers: ${advanceRecursion.sumOfFirstNNumbersParameterised(9, 0)}")
     println("Factorial of N: ${advanceRecursion.factorialOfN(5)}")
 
-    val arr = intArrayOf(1, 3, 5, 7, 9, 2)
-    println(arr.contentToString())
+    val arr = intArrayOf(1, 3, 5, 7, 9, 2, 4)
+    println("Original array: ${arr.contentToString()}")
+
     val result = advanceRecursion.reverseArray(0, arr.lastIndex, arr)
     println("Reverse of the above array: ${result.contentToString()}")
+
+    val resultOnePointer = advanceRecursion.reverseArrayOnePointer(0, arr)
+    println("Reverse of the reversed array: ${resultOnePointer.contentToString()}")
 }
