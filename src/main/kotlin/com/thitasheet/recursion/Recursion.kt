@@ -26,7 +26,7 @@ class Recursion {
         printReverse(n - 1)
     }
 
-    // Print 1..N without using N+1. Print 1,2,3..N
+    // Print 1...N without using N+1. Print 1,2,3...N
     fun printLinearlyWithoutPlus(i: Int, n: Int) {
         if (i < 1) {
             return
@@ -35,7 +35,7 @@ class Recursion {
         print(i)
     }
 
-    // Print N..1 without using N+1. Print N...3,2,1
+    // Print N...1 without using N+1. Print N...3,2,1
     fun printNTo1ByBacktrack(n: Int) {
         fun visit(i: Int) {
             if (i < 1) return
