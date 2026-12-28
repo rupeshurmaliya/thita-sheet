@@ -58,19 +58,21 @@ class RecursionProblems {
         val current = mutableListOf<Int>()
         val result = mutableListOf<List<Int>>()
 
-        fun backtrack(index: Int, arr: IntArray) {
+        fun backtrack(index: Int, arr: IntArray): Boolean {
             if (index == arr.size) {
                 if (current.sum() == k) {
                     result.add(current.toList())
+                    return true
                 }
-                return
+                return false
             }
 
             current.add(arr[index])
-            backtrack(index + 1, arr)
+            if (backtrack(index + 1, arr)) return true
+
 
             current.removeAt(current.lastIndex)
-            backtrack(index + 1, arr)
+            return backtrack(index + 1, arr)
         }
 
         backtrack(0, arr)
