@@ -32,7 +32,9 @@ class RecursionProblems {
         return prev
     }
 
-    fun subsequences(index: Int, arr: IntArray): MutableList<List<Int>> {
+    // Pick and not pick
+    // Trick: Visualise how it will work in manually if you have to do it then convert the logic into code.
+    fun subsequences(arr: IntArray): MutableList<List<Int>> {
         val current = mutableListOf<Int>()
         val result = mutableListOf<List<Int>>()
 
@@ -48,13 +50,39 @@ class RecursionProblems {
             current.removeAt(current.lastIndex)
             backtrack(index + 1, arr)
         }
-        backtrack(index, arr)
+        backtrack(0, arr)
         return result
     }
+
+    fun subsequenceOfK(k: Int, arr: IntArray): MutableList<List<Int>> {
+        val current = mutableListOf<Int>()
+        val result = mutableListOf<List<Int>>()
+
+        fun backtrack(index: Int, arr: IntArray) {
+            if (index == arr.size) {
+                if (current.sum() == k) {
+                    result.add(current.toList())
+                }
+                return
+            }
+
+            current.add(arr[index])
+            backtrack(index + 1, arr)
+
+            current.removeAt(current.lastIndex)
+            backtrack(index + 1, arr)
+        }
+
+        backtrack(0, arr)
+        return result
+    }
+
+
 }
 
 fun main() {
     val recursionProblems = RecursionProblems()
     println(recursionProblems.fibonacci(4))
-    println(recursionProblems.subsequences(0, intArrayOf(3, 1, 2)))
+    println(recursionProblems.subsequences(intArrayOf(3, 1, 2)))
+    println("Total sub sequence of {1, 2, 1} of sum 2 will be: ${recursionProblems.subsequenceOfK(2, intArrayOf(1, 2, 1))}")
 }
