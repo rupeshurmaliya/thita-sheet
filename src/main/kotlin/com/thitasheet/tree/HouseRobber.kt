@@ -26,5 +26,6 @@ class HouseRobber {
             val skipNextToNext = nums[i - 3]
 
         }
+        return max
     }
 }

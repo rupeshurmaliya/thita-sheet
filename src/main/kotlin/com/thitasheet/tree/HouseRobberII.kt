@@ -13,6 +13,7 @@ package com.thitasheet.tree
 class HouseRobberII {
 
     fun rob(nums: IntArray): Int {
-
+        var result = 0
+        return result
     }
 }
