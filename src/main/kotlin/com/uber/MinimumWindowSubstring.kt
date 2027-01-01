@@ -2,12 +2,17 @@ package com.uber
 
 
 /**
- * Time complexity: 
- * 
- * 
- * Space complexity: 
+ * Time Complexity: O(M + N) where M = s.length and N = t.length.
+ * * Building targetFreq takes O(N).
+ * * In s, right increments M times, and left increments at most M times. Each character is added and removed from the window at most once.
+ * Total iterations are bounded by O(M).
  *
- * []()
+ * Space Complexity: O(1)
+ * * Uses two fixed-size integer arrays of size 128 (targetFreq and windowFreq), taking O(1) auxiliary memory.
+ *
+ * [76: Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/)
+ *
+ * [YouTube Solution](https://www.youtube.com/watch?v=SdeaOYoPhIs)
  */
 
 class MinimumWindowSubstring {
