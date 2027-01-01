@@ -72,7 +72,3 @@ class MinimumWindowSubstring {
 
     }
 }
-
-fun main() {
-    MinimumWindowSubstring().minWindow("AA", "AA")
-}

@@ -1,13 +1,15 @@
 package com.uber
 
-
 /**
- * Time complexity: 
- * 
- * 
- * Space complexity: 
  *
- * []()
+ * Time Complexity: O(N)
+ * * Creating the HashSet takes O(N) time.
+ * * Although there is a while loop inside a for loop, the while loop only runs when we are at the start of a sequence. This means each number is touched at most twice: once when checking if it's the start (num - 1), and once when it's being counted in the while loop. O(N + N) = O(N).
+ *
+ * Space Complexity: O(N)
+ * * We use a HashSet to store up to N unique elements.
+ *
+ * [128. Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/description/?envType=problem-list-v2&envId=wj7n672g)
  */
 
 class LongestConsecutiveSequence {
